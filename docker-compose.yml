@@ -1,0 +1,11 @@
+services:
+  mysql-test:
+    image: mysql:8.0
+    container_name: sqlx-test
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: test
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./seed.sql:/docker-entrypoint-initdb.d/test_db_init.sql
